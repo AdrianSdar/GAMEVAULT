@@ -1,3 +1,5 @@
+import { openGame } from "./detail.js";
+
 export function gameCards(list) {
   const grid = document.querySelector("#game-grid");
   grid.textContent = "";
@@ -26,6 +28,10 @@ export function gameCards(list) {
     const link = document.createElement("a");
     link.href = "#game-" + game.id;
     link.textContent = "Explore review";
+    link.addEventListener("click", (evt) => {
+        evt.preventDefault();
+        openGame(game.id);
+    });
 
     card.append(figure, genre, title, rating, link);
     item.append(card);

@@ -147,15 +147,36 @@ button:hover, button:focus-visible {
 nav a {
     text-decoration: none;
     font-weight: bold;
+    padding: 0.4em 0.8em;
+    border-radius: 1000px;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-nav a:hover {
-    text-decoration: underline;
+nav a:hover, nav a:focus-visible {
+    text-decoration: none;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
 }
 
 footer {
     padding: 2em;
     text-align: center;
+}
+
+nav a[aria-current="page"] {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+button[aria-pressed="true"], button[aria-selected="true"] {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+[role="tablist"] {
+    display: flex;
+    gap: 0.5em;
+    margin: 0 0 1em 0;
 }
 
 @media screen and (max-width: 600px) {
