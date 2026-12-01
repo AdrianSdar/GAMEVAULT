@@ -1,6 +1,7 @@
 import { openGame } from "./detail.js";
+import { isFavorite, toggleFavorite } from "./favorites.js";
 
-export function gameCards(list) {
+export function gameCards(list, onChange) {
   const grid = document.querySelector("#game-grid");
   grid.textContent = "";
 
@@ -33,7 +34,26 @@ export function gameCards(list) {
         openGame(game.id);
     });
 
-    card.append(figure, genre, title, rating, link);
+    const heart = document.createElement("button");
+    heart.type = "button";
+    heart.classList.add("heart");
+    heart.setAttribute("aria-label", "Favorite " + game.title);
+
+    if (isFavorite(game.id)) {
+      heart.textContent = "♥";
+      heart.setAttribute("aria-pressed", "true");
+    } 
+    else {
+      heart.textContent = "♡";
+      heart.setAttribute("aria-pressed", "false");
+    }
+
+    heart.addEventListener("click", () => {
+      toggleFavorite(game.id);
+      onChange();
+});
+
+    card.append(figure, genre, title, rating, link, heart);
     item.append(card);
     grid.append(item);
   }

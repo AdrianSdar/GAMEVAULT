@@ -123,6 +123,7 @@ button:hover, button:focus-visible {
     border-radius: 12px;
     background-color: rgba(128, 128, 128, 0.15);
     transition: transform 0.3s;
+    position: relative;
 }
 
 #game-grid article:hover {
@@ -159,7 +160,7 @@ nav a:hover, nav a:focus-visible {
 }
 
 footer {
-    padding: 2em;
+    padding: 3.5em;
     text-align: center;
 }
 
@@ -171,6 +172,35 @@ nav a[aria-current="page"] {
 button[aria-pressed="true"], button[aria-selected="true"] {
     background-color: var(--secondary-color);
     color: var(--primary-color);
+}
+
+.heart {
+    position: absolute;
+    top: 1.5em;
+    right: 0.7em;
+    padding: 0.2em 0.6em;
+}
+
+#contact-form label {
+    display: block;
+    margin-bottom: 1em;
+}
+
+#contact-form input, #contact-form select, #contact-form textarea {
+    display: block;
+    margin-top: 0.3em;
+    padding: 0.6em 1em;
+    border: 2px solid var(--secondary-color);
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+}
+
+#contact-form textarea {
+    resize: none;
+    width: 100%;
+    max-width: 400px;
+    height: 8em;
 }
 
 [role="tablist"] {

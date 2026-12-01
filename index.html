@@ -7,6 +7,24 @@
     <script type="module" src="main.js"></script>
     <link rel="stylesheet" href="style.css">
     <title>Gamevault</title>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Adrian Shayesteh Dar",
+        "jobTitle": "Student",
+        "worksFor": { "@type": "Organization", "name": "DSV, Stockholms universitet" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Review",
+        "itemReviewed": { "@type": "VideoGame", "name": "Red Dead Redemption 2" },
+        "author": { "@type": "Person", "name": "Adrian Shayesteh Dar" },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 }
+    }
+    </script>
 </head>
 <body>
     <header>
@@ -40,7 +58,7 @@
                 <label for="search">Search</label>
                 <input id="search" type="search" placeholder="Search">
                 <ul id="filters">
-                    <li><button type="button" data-filter="all">All</button></li>
+                    <li><button type="button" data-filter="all" aria-pressed="true">All</button></li>
                     <li><button type="button" data-filter="open world">Open world</button></li>
                     <li><button type="button" data-filter="shooter">Shooter</button></li>
                     <li><button type="button" data-filter="favorites">Favorites</button></li>
@@ -78,7 +96,6 @@
                     <select name="subject">
                         <option value="">Choose a subject</option>
                         <option value="question">General question</option>
-                        <option value="review">Review request</option>
                         <option value="bug">Report a bug</option>
                     </select>
                 </label>

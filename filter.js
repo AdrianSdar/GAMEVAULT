@@ -1,5 +1,6 @@
 import { games } from "./games.js";
 import { gameCards } from "./gamecards.js";
+import { isFavorite } from "./favorites.js";
 
 let activeFilter = "all";
 let searchText = "";
@@ -9,12 +10,21 @@ function update() {
   for (let i = 0; i < games.length; i++) {
     const game = games[i];
     const matchesText = game.title.toLowerCase().includes(searchText) || game.genre.includes(searchText);
-    const matchesFilter = activeFilter === "all" || game.genre === activeFilter;
+    let matchesFilter = false;
+    if (activeFilter === "all") {
+      matchesFilter = true;
+    } 
+    else if (activeFilter === "favorites") {
+      matchesFilter = isFavorite(game.id);
+    } 
+    else {
+      matchesFilter = game.genre === activeFilter;
+    }
     if (matchesText && matchesFilter) {
       result.push(game);
     }
   }
-  gameCards(result);
+  gameCards(result, update);
   document.querySelector("#empty-message").hidden = result.length > 0;
 }
 
@@ -39,4 +49,5 @@ export function setupFilter() {
       update();
     });
   }
+  update();
 }
