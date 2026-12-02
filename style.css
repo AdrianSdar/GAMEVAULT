@@ -6,7 +6,7 @@
 
 [data-theme="light"] {
     --primary-color: #FFFFFF;
-    --secondary-color: #10B981;
+    --secondary-color: #047857;
     --text-color: #121824;
 }
 
@@ -207,6 +207,20 @@ button[aria-pressed="true"], button[aria-selected="true"] {
     display: flex;
     gap: 0.5em;
     margin: 0 0 1em 0;
+}
+
+#p3 figure {
+    margin: 0 0 1.5em 0;
+}
+
+#p3 img {
+    width: 100%;
+    max-width: 800px;
+}
+
+p {
+    line-height: 1.6;
+    max-width: 65ch;
 }
 
 @media screen and (max-width: 600px) {

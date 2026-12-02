@@ -1,6 +1,9 @@
+//Builds the game cards with JavaScript
+
 import { openGame } from "./detail.js";
 import { isFavorite, toggleFavorite } from "./favorites.js";
 
+//Draws one card for each game in the list and adds the favorite button to each card.
 export function gameCards(list, onChange) {
   const grid = document.querySelector("#game-grid");
   grid.textContent = "";
@@ -42,7 +45,7 @@ export function gameCards(list, onChange) {
     if (isFavorite(game.id)) {
       heart.textContent = "♥";
       heart.setAttribute("aria-pressed", "true");
-    } 
+    }
     else {
       heart.textContent = "♡";
       heart.setAttribute("aria-pressed", "false");

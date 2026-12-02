@@ -1,3 +1,5 @@
+//Search and filters for the games.
+
 import { games } from "./games.js";
 import { gameCards } from "./gamecards.js";
 import { isFavorite } from "./favorites.js";
@@ -5,6 +7,7 @@ import { isFavorite } from "./favorites.js";
 let activeFilter = "all";
 let searchText = "";
 
+//Builds the list of games based on the search and filter. If no games match the search and filter a message is shown.
 function update() {
   const result = [];
   for (let i = 0; i < games.length; i++) {
@@ -13,10 +16,10 @@ function update() {
     let matchesFilter = false;
     if (activeFilter === "all") {
       matchesFilter = true;
-    } 
+    }
     else if (activeFilter === "favorites") {
       matchesFilter = isFavorite(game.id);
-    } 
+    }
     else {
       matchesFilter = game.genre === activeFilter;
     }
@@ -28,6 +31,7 @@ function update() {
   document.querySelector("#empty-message").hidden = result.length > 0;
 }
 
+//Connects the search and filter buttons to the update method.
 export function setupFilter() {
   const search = document.querySelector("#search");
   search.addEventListener("input", () => {

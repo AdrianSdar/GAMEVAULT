@@ -1,7 +1,10 @@
+//Shows the detail view and the featured game on the start page
+
 import { games } from "./games.js";
 import { showView } from "./views.js";
 import { firstTab } from "./tabs.js";
 
+//Fills the detail view with the chosen game and shows it
 export function openGame(id) {
   for (let i = 0; i < games.length; i++) {
     if (games[i].id === id) {
@@ -17,13 +20,23 @@ export function openGame(id) {
       facts.textContent = game.genre + " · " + game.year + " · " + game.hours + " hrs";
       info.append(summary, facts);
       document.querySelector("#p2").textContent = game.review;
-
+      const shots = document.querySelector("#p3");
+      shots.textContent = "";
+      for (let j = 0; j < game.screenshots.length; j++) {
+        const figure = document.createElement("figure");
+        const img = document.createElement("img");
+        img.src = game.screenshots[j].src;
+        img.alt = game.screenshots[j].alt;
+        figure.append(img);
+        shots.append(figure);
+    }
       firstTab();
       showView("detail");
     }
   }
 }
 
+//Fills the featured game on the start page from the game data
 export function setupHero() {
   const game = games[0];
   const hero = document.querySelector("#featured");

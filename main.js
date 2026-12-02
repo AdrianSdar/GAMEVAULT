@@ -1,3 +1,5 @@
+//Calls different methods and starts the program.
+
 import { setupNav, showView } from "./views.js";
 import { setupFilter } from "./filter.js";
 import { setupTabs } from "./tabs.js";
