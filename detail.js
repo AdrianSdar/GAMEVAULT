@@ -29,7 +29,7 @@ export function openGame(id) {
         img.alt = game.screenshots[j].alt;
         figure.append(img);
         shots.append(figure);
-    }
+      }
       firstTab();
       showView("detail");
     }

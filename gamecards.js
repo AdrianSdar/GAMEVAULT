@@ -33,8 +33,8 @@ export function gameCards(list, onChange) {
     link.href = "#game-" + game.id;
     link.textContent = "Explore review";
     link.addEventListener("click", (evt) => {
-        evt.preventDefault();
-        openGame(game.id);
+      evt.preventDefault();
+      openGame(game.id);
     });
 
     const heart = document.createElement("button");
@@ -54,7 +54,7 @@ export function gameCards(list, onChange) {
     heart.addEventListener("click", () => {
       toggleFavorite(game.id);
       onChange();
-});
+    });
 
     card.append(figure, genre, title, rating, link, heart);
     item.append(card);

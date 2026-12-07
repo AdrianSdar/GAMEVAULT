@@ -7,7 +7,7 @@ const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
 export function selectTab(selectedTab) {
   tabs.forEach((tab) => {
     tab.setAttribute("aria-selected", String(tab === selectedTab));
-     if (tab === selectedTab) {
+    if (tab === selectedTab) {
       tab.tabIndex = 0;
     }
     else {

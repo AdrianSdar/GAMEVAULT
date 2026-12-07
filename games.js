@@ -11,7 +11,7 @@ export const games = [
     image: "rdr2.jpg",
     alt: "Arthur Morgan",
     summary: "Red Dead Redemption 2 is a 2018 open-world Western action-adventure game developed by Rockstar Games. Serving as a prequel to the 2010 original, it is set in a fictionalized United States in 1899 during the decline of the Wild West.",
-    review: "One of the best games ever made behind GTA 6. The story is a 10/10, characters 10/10 and the gameplay 10/10. Perfect in every way.",
+    review: "One of the best games ever made behind GTA 5. The story is a 10/10, characters 10/10 and the gameplay 10/10. Perfect in every way.",
     screenshots: [ { src: "rdr2-screenshot.jpg", alt: "Arthur Morgan sitting on a horse" } ]
   },
 
@@ -39,7 +39,7 @@ export const games = [
     image: "cs2.jpg",
     alt: "Counter-Strike 2 cover",
     summary: "Counter-Strike 2 (CS2) is a 2023 free-to-play multiplayer tactical first-person shooter developed and published by Valve. Released on PC as a direct upgrade replacing Counter-Strike: Global Offensive (CS:GO), it rebuilds the long-running competitive shooter on the Source 2 engine.",
-    review: "A great game if you are into competetive shooters. The game is very hard to learn in the beginning but once you get the grip of it, it is a very fun game. On the contrary some players are really toxic in competitive matches which some people may not like. Overall a great game.",
+    review: "A great game if you are into competitive shooters. The game is very hard to learn in the beginning but once you get the grip of it, it is a very fun game. On the contrary some players are really toxic in competitive matches which some people may not like. Overall a great game.",
     screenshots: [ { src: "cs2-screenshot.jpg", alt: "Group of terrorists in CS2" }]
   }
 ];

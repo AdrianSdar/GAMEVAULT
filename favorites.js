@@ -7,7 +7,7 @@ export function isFavorite(id) {
   return favorites.includes(id);
 }
 
-//Adds the game to the favorites list or removes it if it's already there
+//Adds the game to the favorites array or removes it if it's already there
 export function toggleFavorite(id) {
   const index = favorites.indexOf(id);
   if (index === -1) {
